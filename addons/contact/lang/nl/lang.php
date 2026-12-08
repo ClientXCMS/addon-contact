@@ -59,4 +59,5 @@ return [
         'disabled' => 'Invalide',
         'enabled' => 'Geactiveerd',
     ],
+    'name_placeholder' => 'Uw naam',
 ];

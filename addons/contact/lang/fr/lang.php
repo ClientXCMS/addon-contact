@@ -59,4 +59,5 @@ return [
         'disabled' => 'Désactivé',
         'enabled' => 'Activé',
     ],
+    'name_placeholder' => 'Votre nom',
 ];

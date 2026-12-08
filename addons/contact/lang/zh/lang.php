@@ -59,4 +59,5 @@ return [
         'disabled' => '禁用',
         'enabled' => '激活',
     ],
+    'name_placeholder' => '你的名字',
 ];

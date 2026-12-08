@@ -59,4 +59,5 @@ return [
         'disabled' => 'Деактивирано',
         'enabled' => 'Активирано',
     ],
+    'name_placeholder' => 'Вашето име',
 ];

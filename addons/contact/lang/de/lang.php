@@ -59,4 +59,5 @@ return [
         'disabled' => 'Arbeitsunfähig',
         'enabled' => 'Aktiviert',
     ],
+    'name_placeholder' => 'Dein Name',
 ];
