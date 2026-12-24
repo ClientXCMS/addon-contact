@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'permissions' => [
+        'manage_contact' => 'Manage contact requests and their settings',
+    ],
     'title' => 'Contacts',
     'pending' => 'Pending contact requests',
     'description' => 'Handle your users\' contact requests in your client area.',

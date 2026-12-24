@@ -1,0 +1,7 @@
+[
+    {
+        "name": "admin.manage_contact",
+        "label": "contact::lang.permissions.manage_contact",
+        "group": "permissions.helpdesk"
+    }
+]

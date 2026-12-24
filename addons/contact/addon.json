@@ -2,7 +2,7 @@
     "name": "Contact",
     "description": "contact service",
     "uuid": "contact",
-    "version": "1.0",
+    "version": "1.1",
     "author": {
         "name": "florentindev",
         "email": "florentindev@clientxcms.com"
