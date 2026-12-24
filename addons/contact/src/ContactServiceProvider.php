@@ -13,7 +13,6 @@ use App\Addons\Contact\Controllers\Admin\ContactController;
 use App\Addons\Contact\Models\Contact;
 use App\Core\Admin\Dashboard\AdminCountWidget;
 use App\Extensions\BaseAddonServiceProvider;
-use App\Models\Admin\Permission;
 use App\Services\SettingsService;
 use Illuminate\Support\Facades\Storage;
 
@@ -24,6 +23,11 @@ class ContactServiceProvider extends BaseAddonServiceProvider
     public function register()
     {
         //
+    }
+
+    protected function adminPermission(): string
+    {
+        return 'admin.manage_contact';
     }
 
     public function boot()
@@ -54,11 +58,11 @@ class ContactServiceProvider extends BaseAddonServiceProvider
             ->group(function () {
                 require addon_path($this->uuid, 'routes/web.php');
             });
-        $service->addCardItem('extensions', 'contacts_list', 'contact::lang.title', 'contact::lang.description', 'bi bi-envelope', action([ContactController::class, 'index']), Permission::MANAGE_EXTENSIONS);
-        $service->addCardItem('personalization', 'contacts', 'contact::lang.settings.title', 'contact::lang.settings.description', 'bi bi-envelope-arrow-up', [ContactController::class, 'settings'], Permission::MANAGE_EXTENSIONS);
+        $service->addCardItem('extensions', 'contacts_list', 'contact::lang.title', 'contact::lang.description', 'bi bi-envelope', action([ContactController::class, 'index']), 'admin.manage_contact');
+        $service->addCardItem('personalization', 'contacts', 'contact::lang.settings.title', 'contact::lang.settings.description', 'bi bi-envelope-arrow-up', [ContactController::class, 'settings'], 'admin.manage_contact');
         $contactWidgets = new AdminCountWidget('contacts', 'bi bi-envelope', 'contact::lang.pending', function () {
             return Contact::where('read', false)->count();
-        }, Permission::MANAGE_EXTENSIONS);
+        }, 'admin.manage_contact');
         $this->app['extension']->addAdminCountWidget($contactWidgets);
         if (setting('contact_enable_captcha')) {
             $this->app['extension']->addProtectedRoute('contact.index');

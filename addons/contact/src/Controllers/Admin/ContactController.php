@@ -24,8 +24,12 @@ class ContactController extends AbstractCrudController
 
     protected string $routePath = 'admin.contacts';
 
+    protected ?string $managedPermission = 'admin.manage_contact';
+
     public function show(Contact $contact)
     {
+        $this->checkPermission('show');
+
         return $this->showView([
             'contact' => $contact,
         ]);
@@ -33,6 +37,7 @@ class ContactController extends AbstractCrudController
 
     public function destroy(Contact $contact)
     {
+        $this->checkPermission('delete');
         $contact->delete();
 
         return $this->deleteRedirect($contact);
@@ -40,6 +45,7 @@ class ContactController extends AbstractCrudController
 
     public function update(Request $request, Contact $contact)
     {
+        $this->checkPermission('update');
         $contact->update([
             'read' => ! $contact->read,
         ]);
@@ -50,6 +56,8 @@ class ContactController extends AbstractCrudController
 
     public function settings(): View
     {
+        staff_aborts_permission('admin.manage_contact');
+
         return view('contact_admin::settings', [
             'routePath' => $this->routePath,
             'admins' => Admin::all()->pluck('username', 'id'),
@@ -58,6 +66,7 @@ class ContactController extends AbstractCrudController
 
     public function storeSettings(Request $request)
     {
+        staff_aborts_permission('admin.manage_contact');
         $validated = $request->validate([
             'contact_enable_captcha' => 'nullable',
             'contact_require_login' => 'nullable',

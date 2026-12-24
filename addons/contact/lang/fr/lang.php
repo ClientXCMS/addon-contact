@@ -7,6 +7,9 @@
  * Year: 2024
  */
 return [
+    'permissions' => [
+        'manage_contact' => 'Gérer les demandes de contact et leurs réglages',
+    ],
     'title' => 'Contacts',
     'pending' => 'Demandes de contact en attente',
     'description' => 'Traitez les demandes de contact de vos utilisateurs sur votre espace client.',
